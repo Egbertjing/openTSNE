@@ -177,21 +177,21 @@ def spectral(
     tol: float
         See scipy.sparse.linalg.eigsh documentation.
 
-    max_iter: float
+    max_iter: int
         See scipy.sparse.linalg.eigsh documentation.
 
-    random_state: Any
+    random_state: Union[int, RandomState]
         If the value is an int, random_state is the seed used by the random
         number generator. If the value is a RandomState instance, then it will
         be used as the random number generator. If the value is None, the random
         number generator is the RandomState instance used by `np.random`.
 
+    verbose: bool
+
     add_jitter: bool
         If True, jitter with small standard deviation is added to the
         initialization to prevent points overlapping exactly, which may lead to
         numerical issues during optimization.
-
-    verbose: bool
 
     Returns
     -------
@@ -210,7 +210,7 @@ def spectral(
 
     # Find leading eigenvectors
     k = n_components + 1
-    # v0 initializatoin is taken from sklearn.utils._arpack._init_arpack_v0()
+    # v0 initialization is taken from sklearn.utils._arpack._init_arpack_v0()
     random_state = check_random_state(random_state)
     v0 = random_state.uniform(-1, 1, A.shape[0])
     eigvals, eigvecs = sp.linalg.eigsh(
@@ -293,7 +293,7 @@ def median(embedding, neighbors, verbose=False):
     np.ndarray
 
     """
-    with utils.Timer("Calculating meadian initialization...", verbose):
+    with utils.Timer("Calculating median initialization...", verbose):
         positions = np.array(embedding[neighbors], dtype=float)
         positions[neighbors < 0] = np.nan
         embedding = np.nanmedian(positions, axis=1)
